@@ -2,7 +2,7 @@
 #include "bitmap.hpp"
 #include <stdexcept>
 
-Snake::Snake(Map *map) : _map(map), _direction(Direction::RIGHT), _speed(300)
+Snake::Snake(Map *map) : _map(map), _direction(Direction::RIGHT), _speed(500)
 {
     _deque.emplace_front(_map->cell_size(), _map->cell_size(), _map->cell_position(3, 5), Color(255, 0, 0));
     _deque.emplace_back(_map->cell_size(), _map->cell_size(), _map->cell_position(3, 4), Color(255, 255, 0));
@@ -53,13 +53,19 @@ void Snake::move()
         Screen *screen = Screen::getInstance();
         Bitmap over("./images/over.bmp");
         over.draw(*screen);
-        throw std::runtime_error("You hit the wall");
+        // throw std::runtime_error("You hit the wall");
+        exit(1);
     }
 }
 
 int Snake::speed() const
 {
     return _speed;
+}
+
+void Snake::setSpeed(int speed)
+{
+    _speed = speed;
 }
 
 void Snake::setDirection(Direction dir)

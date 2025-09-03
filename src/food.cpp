@@ -42,11 +42,7 @@ void Food::draw()
 void Food::clear()
 {
     if (_foodRect)
-    {
-        // 用地图背景色覆盖食物位置
-        Rect clearRect(_map->cell_size(), _map->cell_size(), _foodRect->pos(), _map->cell_color());
-        clearRect.draw();
-    }
+        Rect(_map->cell_size(), _map->cell_size(), _foodRect->pos(), _map->cell_color()).draw();
 }
 
 Point Food::getPosition() const

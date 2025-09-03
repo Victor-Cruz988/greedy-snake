@@ -16,10 +16,12 @@ public:
     ~Game();
     void drawUI();
     void run();
+    void updateScore(); // 更新分数显示
 private:
     Map * _map;
     Snake * _snake;
     Food * _food;
+    int _score;
     TouchEvent * _touch;
     std::thread _touchThread;
 

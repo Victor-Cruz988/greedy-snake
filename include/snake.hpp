@@ -22,6 +22,7 @@ public:
     void draw();
     void move();
     int speed() const;
+    void setSpeed(int speed);
     void setDirection(Direction dir);
     Direction direction() const;
     Point getHeadPosition() const;    // 获取蛇头位置
