@@ -111,10 +111,24 @@ CMakeFiles/main.dir/src/color.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/color.cpp.s"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/victor/code/project/0-project4/src/color.cpp -o CMakeFiles/main.dir/src/color.cpp.s
 
+CMakeFiles/main.dir/src/food.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/food.cpp.o: ../src/food.cpp
+CMakeFiles/main.dir/src/food.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/main.dir/src/food.cpp.o"
+	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/food.cpp.o -MF CMakeFiles/main.dir/src/food.cpp.o.d -o CMakeFiles/main.dir/src/food.cpp.o -c /home/victor/code/project/0-project4/src/food.cpp
+
+CMakeFiles/main.dir/src/food.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/main.dir/src/food.cpp.i"
+	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/victor/code/project/0-project4/src/food.cpp > CMakeFiles/main.dir/src/food.cpp.i
+
+CMakeFiles/main.dir/src/food.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/food.cpp.s"
+	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/victor/code/project/0-project4/src/food.cpp -o CMakeFiles/main.dir/src/food.cpp.s
+
 CMakeFiles/main.dir/src/game.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/game.cpp.o: ../src/game.cpp
 CMakeFiles/main.dir/src/game.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/main.dir/src/game.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/main.dir/src/game.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/game.cpp.o -MF CMakeFiles/main.dir/src/game.cpp.o.d -o CMakeFiles/main.dir/src/game.cpp.o -c /home/victor/code/project/0-project4/src/game.cpp
 
 CMakeFiles/main.dir/src/game.cpp.i: cmake_force
@@ -128,7 +142,7 @@ CMakeFiles/main.dir/src/game.cpp.s: cmake_force
 CMakeFiles/main.dir/src/map.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/map.cpp.o: ../src/map.cpp
 CMakeFiles/main.dir/src/map.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/main.dir/src/map.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/main.dir/src/map.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/map.cpp.o -MF CMakeFiles/main.dir/src/map.cpp.o.d -o CMakeFiles/main.dir/src/map.cpp.o -c /home/victor/code/project/0-project4/src/map.cpp
 
 CMakeFiles/main.dir/src/map.cpp.i: cmake_force
@@ -142,7 +156,7 @@ CMakeFiles/main.dir/src/map.cpp.s: cmake_force
 CMakeFiles/main.dir/src/point.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/point.cpp.o: ../src/point.cpp
 CMakeFiles/main.dir/src/point.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/main.dir/src/point.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/main.dir/src/point.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/point.cpp.o -MF CMakeFiles/main.dir/src/point.cpp.o.d -o CMakeFiles/main.dir/src/point.cpp.o -c /home/victor/code/project/0-project4/src/point.cpp
 
 CMakeFiles/main.dir/src/point.cpp.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/main.dir/src/point.cpp.s: cmake_force
 CMakeFiles/main.dir/src/rect.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/rect.cpp.o: ../src/rect.cpp
 CMakeFiles/main.dir/src/rect.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/main.dir/src/rect.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/main.dir/src/rect.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/rect.cpp.o -MF CMakeFiles/main.dir/src/rect.cpp.o.d -o CMakeFiles/main.dir/src/rect.cpp.o -c /home/victor/code/project/0-project4/src/rect.cpp
 
 CMakeFiles/main.dir/src/rect.cpp.i: cmake_force
@@ -170,7 +184,7 @@ CMakeFiles/main.dir/src/rect.cpp.s: cmake_force
 CMakeFiles/main.dir/src/screen.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/screen.cpp.o: ../src/screen.cpp
 CMakeFiles/main.dir/src/screen.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/main.dir/src/screen.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/main.dir/src/screen.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/screen.cpp.o -MF CMakeFiles/main.dir/src/screen.cpp.o.d -o CMakeFiles/main.dir/src/screen.cpp.o -c /home/victor/code/project/0-project4/src/screen.cpp
 
 CMakeFiles/main.dir/src/screen.cpp.i: cmake_force
@@ -184,7 +198,7 @@ CMakeFiles/main.dir/src/screen.cpp.s: cmake_force
 CMakeFiles/main.dir/src/snake.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/snake.cpp.o: ../src/snake.cpp
 CMakeFiles/main.dir/src/snake.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/main.dir/src/snake.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/main.dir/src/snake.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/snake.cpp.o -MF CMakeFiles/main.dir/src/snake.cpp.o.d -o CMakeFiles/main.dir/src/snake.cpp.o -c /home/victor/code/project/0-project4/src/snake.cpp
 
 CMakeFiles/main.dir/src/snake.cpp.i: cmake_force
@@ -198,7 +212,7 @@ CMakeFiles/main.dir/src/snake.cpp.s: cmake_force
 CMakeFiles/main.dir/src/touch.cpp.o: CMakeFiles/main.dir/flags.make
 CMakeFiles/main.dir/src/touch.cpp.o: ../src/touch.cpp
 CMakeFiles/main.dir/src/touch.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/main.dir/src/touch.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/main.dir/src/touch.cpp.o"
 	arm-linux-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/touch.cpp.o -MF CMakeFiles/main.dir/src/touch.cpp.o.d -o CMakeFiles/main.dir/src/touch.cpp.o -c /home/victor/code/project/0-project4/src/touch.cpp
 
 CMakeFiles/main.dir/src/touch.cpp.i: cmake_force
@@ -214,6 +228,7 @@ main_OBJECTS = \
 "CMakeFiles/main.dir/main.cpp.o" \
 "CMakeFiles/main.dir/src/bitmap.cpp.o" \
 "CMakeFiles/main.dir/src/color.cpp.o" \
+"CMakeFiles/main.dir/src/food.cpp.o" \
 "CMakeFiles/main.dir/src/game.cpp.o" \
 "CMakeFiles/main.dir/src/map.cpp.o" \
 "CMakeFiles/main.dir/src/point.cpp.o" \
@@ -228,6 +243,7 @@ main_EXTERNAL_OBJECTS =
 ../bin/main: CMakeFiles/main.dir/main.cpp.o
 ../bin/main: CMakeFiles/main.dir/src/bitmap.cpp.o
 ../bin/main: CMakeFiles/main.dir/src/color.cpp.o
+../bin/main: CMakeFiles/main.dir/src/food.cpp.o
 ../bin/main: CMakeFiles/main.dir/src/game.cpp.o
 ../bin/main: CMakeFiles/main.dir/src/map.cpp.o
 ../bin/main: CMakeFiles/main.dir/src/point.cpp.o
@@ -237,8 +253,11 @@ main_EXTERNAL_OBJECTS =
 ../bin/main: CMakeFiles/main.dir/src/touch.cpp.o
 ../bin/main: CMakeFiles/main.dir/build.make
 ../bin/main: CMakeFiles/main.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable ../bin/main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/victor/code/project/0-project4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable ../bin/main"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/main.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold "Uploading binary and launching gdbserver on embedded device"
+	/usr/bin/cmake -E echo Uploading\ to\ target\ device...
+	sshpass -p 1 scp /home/victor/code/project/0-project4/bin/main root@172.9.1.151:/home/snake
 
 # Rule to build all files generated by this target.
 CMakeFiles/main.dir/build: ../bin/main

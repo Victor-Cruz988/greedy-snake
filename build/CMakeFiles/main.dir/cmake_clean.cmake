@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/main.dir/src/bitmap.cpp.o.d"
   "CMakeFiles/main.dir/src/color.cpp.o"
   "CMakeFiles/main.dir/src/color.cpp.o.d"
+  "CMakeFiles/main.dir/src/food.cpp.o"
+  "CMakeFiles/main.dir/src/food.cpp.o.d"
   "CMakeFiles/main.dir/src/game.cpp.o"
   "CMakeFiles/main.dir/src/game.cpp.o.d"
   "CMakeFiles/main.dir/src/map.cpp.o"

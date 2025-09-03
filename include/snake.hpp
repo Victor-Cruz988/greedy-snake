@@ -24,6 +24,8 @@ public:
     int speed() const;
     void setDirection(Direction dir);
     Direction direction() const;
+    Point getHeadPosition() const;    // 获取蛇头位置
+    void grow();                      // 蛇增长
 
 private:
     Map *_map;

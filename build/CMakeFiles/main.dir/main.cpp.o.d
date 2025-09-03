@@ -122,4 +122,53 @@ CMakeFiles/main.dir/main.cpp.o: \
  /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/asm-generic/errno-base.h \
  /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/functional_hash.h \
  /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/hash_bytes.h \
- /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/basic_string.tcc
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/basic_string.tcc \
+ /home/victor/code/project/0-project4/include/touch.hpp \
+ /home/victor/code/project/0-project4/include/food.hpp \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/random \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/cmath \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/math.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/huge_val.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/huge_valf.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/huge_vall.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/inf.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/nan.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/mathdef.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/libc/usr/include/bits/mathcalls.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/limits \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/random.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/vector \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_vector.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_bvector.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/vector.tcc \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/uniform_int_dist.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/arm-linux-gnueabi/bits/opt_random.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/random.tcc \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/numeric \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_numeric.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/thread \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/chrono \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/ratio \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/ctime \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/parse_numbers.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/functional \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/typeinfo \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/tuple \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/utility \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_relops.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/array \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/stdexcept \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/uses_allocator.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/memory \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_tempbuf.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/stl_raw_storage_iter.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/ext/concurrence.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/unique_ptr.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/shared_ptr.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/shared_ptr_base.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/allocated_ptr.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/ext/aligned_buffer.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/shared_ptr_atomic.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/bits/atomic_base.h \
+ /usr/local/arm-linux/arm-linux-gnueabi/include/c++/5.5.0/backward/auto_ptr.h \
+ /home/victor/code/project/0-project4/include/touch.hpp

@@ -10,6 +10,7 @@ Game::Game()
     _map = new Map;
     _snake = new Snake(_map);
     _touch = new TouchEvent();
+    _food = new Food(_map);
 }
 
 Game::~Game()
@@ -101,12 +102,21 @@ void Game::run()
     _map->draw();
     drawUI();
     _snake->draw();
+    _food->draw(); // 绘制食物
 
     _touchThread = std::thread(&Game::touchHandler, this);
     _touchThread.detach();
 
     while (true)
     {
+        // 检查蛇是否吃到食物
+        if (_food->isAt(_snake->getHeadPosition()))
+        {
+            cout << "蛇吃到食物！" << endl;
+            _snake->grow();    // 蛇增长
+            _food->generate(); // 生成新食物
+            _food->draw();     // 绘制新食物
+        }
         _snake->move();
         _snake->draw();
 

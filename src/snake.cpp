@@ -79,3 +79,13 @@ Direction Snake::direction() const
 {
     return _direction;
 }
+
+Point Snake::getHeadPosition() const
+{
+    return _deque.front().pos();
+}
+
+void Snake::grow()
+{
+    _deque.emplace_back(_map->cell_size(), _map->cell_size(), Point(_deque.back().pos()), Color(255, 255, 0));
+}
