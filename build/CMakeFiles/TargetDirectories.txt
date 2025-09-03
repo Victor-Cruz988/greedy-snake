@@ -1,0 +1,3 @@
+/home/victor/code/project/0-project4/build/CMakeFiles/main.dir
+/home/victor/code/project/0-project4/build/CMakeFiles/edit_cache.dir
+/home/victor/code/project/0-project4/build/CMakeFiles/rebuild_cache.dir
