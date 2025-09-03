@@ -22,6 +22,9 @@ add_executable(main
 # 包含头文件目录
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
+# 链接线程库
+target_link_libraries(main pthread)
+
 add_custom_command(TARGET main POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E echo "Uploading to target device..."
         # 上传主程序和数据

@@ -22,6 +22,8 @@ public:
     void draw();
     void move();
     int speed() const;
+    void setDirection(Direction dir);
+    Direction direction() const;
 
 private:
     Map *_map;

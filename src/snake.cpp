@@ -2,7 +2,7 @@
 #include "bitmap.hpp"
 #include <stdexcept>
 
-Snake::Snake(Map *map) : _map(map), _direction(Direction::RIGHT), _speed(500)
+Snake::Snake(Map *map) : _map(map), _direction(Direction::RIGHT), _speed(300)
 {
     _deque.emplace_front(_map->cell_size(), _map->cell_size(), _map->cell_position(3, 5), Color(255, 0, 0));
     _deque.emplace_back(_map->cell_size(), _map->cell_size(), _map->cell_position(3, 4), Color(255, 255, 0));
@@ -28,26 +28,22 @@ void Snake::move()
         _deque[i].move(_deque[i - 1].pos());
     }
     int size = _map->cell_size() + _map->gap_size();
-    if (_direction == Direction::RIGHT && _deque[0].x() < (_map->cell_size() + _map->gap_size()) * (_map->cols() - 1)
-        && _direction != Direction::LEFT)
+    if (_direction == Direction::RIGHT && _deque[0].x() < (_map->cell_size() + _map->gap_size()) * (_map->cols() - 1))
     {
         _deque[0].move(_deque[0].x() + size, _deque[0].y());
         Rect(_map->cell_size(), _map->cell_size(), tail_pos, _map->cell_color()).draw();
     }
-    else if (_direction == Direction::LEFT && _deque[0].x() > 0
-        && _direction != Direction::RIGHT)
+    else if (_direction == Direction::LEFT && _deque[0].x() > 0)
     {
         _deque[0].move(_deque[0].x() - size, _deque[0].y());
         Rect(_map->cell_size(), _map->cell_size(), tail_pos, _map->cell_color()).draw();
     }
-    else if (_direction == Direction::UP && _deque[0].y() > 0
-        && _direction != Direction::DOWN)
+    else if (_direction == Direction::UP && _deque[0].y() > 0)
     {
         _deque[0].move(_deque[0].x(), _deque[0].y() - size);
         Rect(_map->cell_size(), _map->cell_size(), tail_pos, _map->cell_color()).draw();
     }
-    else if (_direction == Direction::DOWN && _deque[0].y() < (_map->cell_size() + _map->gap_size()) * (_map->rows() - 1)
-        && _direction != Direction::UP)
+    else if (_direction == Direction::DOWN && _deque[0].y() < (_map->cell_size() + _map->gap_size()) * (_map->rows() - 1))
     {
         _deque[0].move(_deque[0].x(), _deque[0].y() + size);
         Rect(_map->cell_size(), _map->cell_size(), tail_pos, _map->cell_color()).draw();
@@ -64,4 +60,22 @@ void Snake::move()
 int Snake::speed() const
 {
     return _speed;
+}
+
+void Snake::setDirection(Direction dir)
+{
+    if ((_direction == Direction::UP && dir == Direction::DOWN) ||
+        (_direction == Direction::DOWN && dir == Direction::UP) ||
+        (_direction == Direction::LEFT && dir == Direction::RIGHT) ||
+        (_direction == Direction::RIGHT && dir == Direction::LEFT))
+    {
+        return; // 忽略反向指令
+    }
+
+    _direction = dir;
+}
+
+Direction Snake::direction() const
+{
+    return _direction;
 }
