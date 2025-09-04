@@ -50,5 +50,11 @@ Point TouchEvent::getPos()
                 break;
         }
     }
+    // 坐标转换
+    int newX = static_cast<int>(pos.getX() * 800.0 / 1024.0);
+    int newY = static_cast<int>(pos.getY() * 480.0 / 600.0);
+
+    pos.setX(newX);
+    pos.setY(newY);
     return pos;
 }

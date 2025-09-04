@@ -1,27 +1,25 @@
 #include "game.hpp"
+#include "snake.hpp"
 #include <iostream>
 #include <thread>
 #include <cmath>
 using namespace std;
 
-Game::Game()
+Game::Game() : _score(0), _gameStart(false), _gameOver(false)
 {
     cout << "游戏初始化" << endl;
-    _score = 0;
     _map = new Map;
-    _snake = new Snake(_map);
+    _snake = new Snake(_map, this);
     _touch = new TouchEvent();
     _food = new Food(_map);
 
-    // _map->draw();
-    // drawUI();
-    // _snake->draw();
-    // _food->draw(); // 绘制食物
+    drawUI();
 }
 
 Game::~Game()
 {
     cout << "游戏结束" << endl;
+    delete _food;
     delete _map;
     delete _snake;
     delete _touch;
@@ -30,18 +28,24 @@ Game::~Game()
 void Game::drawUI()
 {
     cout << "绘制用户界面" << endl;
-    // Bitmap bg("./images/bk.bmp");
+
     Screen *screen = Screen::getInstance();
-    // bg.draw(*screen);
+    screen->clear();
+    _map->draw();
+
     Bitmap side("./images/side.bmp");
     side.draw(*screen, Point(640, 0));
     Bitmap zero("./images/0.bmp");
     zero.draw(*screen, Point(660, 80));
     zero.draw(*screen, Point(700, 80));
     zero.draw(*screen, Point(740, 80));
+    
+    _snake->draw();
 }
 
-void Game::touchHandler()
+/*
+
+void Game::swipeHandler()
 {
     Point startPos, endPos;
     bool touchStarted = false;
@@ -102,6 +106,80 @@ Direction Game::detectSwipeDirection(const Point &start, const Point &end)
     }
 }
 
+*/
+
+void Game::touchHandler()
+{
+    Screen *screen = Screen::getInstance();
+    Bitmap start("./images/start.bmp");
+    Bitmap pause("./images/pause.bmp");
+    Bitmap rank("./images/rank.bmp");
+    // 触摸处理逻辑
+    Point pos;
+    while (true)
+    {
+        pos = _touch->getPos();
+        cout << "触摸位置: (" << pos.x() << ", " << pos.y() << ")" << endl;
+        std::this_thread::sleep_for(50ms);
+
+        // 判断按钮
+        if (pos.x() >= 660 && pos.x() < 780 && pos.y() >= 190 && pos.y() < 250)
+        {
+            if (!_gameStart) // 如果游戏未开始，点击开始游戏
+            {
+                _gameStart = true;
+                pause.draw(*screen, Point(660, 190));
+                cout << "游戏开始!" << endl;
+            }
+            else // 如果游戏已开始，点击暂停游戏
+            {
+                _gameStart = false;
+                start.draw(*screen, Point(660, 190));
+                cout << "游戏暂停!" << endl;
+            }
+        }
+        else if (pos.x() >= 660 && pos.x() < 780 && pos.y() >= 270 && pos.y() < 330)
+        {
+            cout << "重新开始游戏" << endl;
+            _snake->setSpeed(500); // 重置蛇的速度
+            _score = -1;            // 重置分数
+            updateScore();         // 更新分数显示
+            _gameStart = false;    // 重置游戏状态为暂停
+            _gameOver = false; 
+            // 重置蛇的位置和方向
+            delete _snake;
+            _snake = new Snake(_map, this);
+            drawUI();
+            _food->clear();
+            _food->generate();
+            _food->draw();
+        }
+        else if (pos.x() >= 660 && pos.x() < 780 && pos.y() >= 360 && pos.y() < 420)
+        {
+            cout << "查看排行榜" << endl;
+            rank.draw(*screen);
+        }
+
+        // 判断点击位置
+        else if (pos.x() >= 0 && pos.x() < 200)
+        {
+            _snake->setDirection(Direction::LEFT);
+        }
+        else if (pos.x() >= 440 && pos.x() < 640)
+        {
+            _snake->setDirection(Direction::RIGHT);
+        }
+        else if (pos.y() >= 0 && pos.y() < 240 && pos.x() >= 200 && pos.x() < 440)
+        {
+            _snake->setDirection(Direction::UP);
+        }
+        else if (pos.y() >= 240 && pos.y() < 480 && pos.x() >= 200 && pos.x() < 440)
+        {
+            _snake->setDirection(Direction::DOWN);
+        }
+    }
+}
+
 void Game::updateScore()
 {
     _score++;
@@ -131,38 +209,47 @@ void Game::updateScore()
     digits[units].draw(*screen, Point(740, 80));
 }
 
+void Game::snakeDie()
+{
+    // 重置游戏状态为暂停
+    _gameStart = false;
+    _gameOver = true;  // 设置游戏结束标志
+
+    Screen *screen = Screen::getInstance();
+    Bitmap over("./images/over.bmp");
+    over.draw(*screen);
+}
 
 void Game::run()
 {
     cout << "游戏正在运行" << endl;
-    // clean screen
-    Screen *screen = Screen::getInstance();
-    screen->clear();
-
-    _map->draw();
-    drawUI();
-    _snake->draw();
-    _food->draw(); // 绘制食物
-
+    // 处理点击事件
     _touchThread = std::thread(&Game::touchHandler, this);
     _touchThread.detach();
 
-    int score = 0;
+    _food->draw(); // 绘制食物
+
     while (true)
     {
-        // 检查蛇是否吃到食物
-        if (_food->isAt(_snake->getHeadPosition()))
+        if (_gameStart && !_gameOver)
         {
-            cout << "------蛇吃到食物!------" << endl;
-            // 得分加一
-            updateScore();
-            _snake->setSpeed(_snake->speed() - 50);
-            _snake->grow();    // 蛇增长
-            _food->generate(); // 生成新食物
-            _food->draw();     // 绘制新食物
+            // 检查蛇是否吃到食物
+            if (_food->isAt(_snake->getHeadPosition()))
+            {
+                cout << "------蛇吃到食物!------" << endl;
+                // 得分加一
+                updateScore();
+                _snake->setSpeed(_snake->speed() - 50);
+                _snake->grow();    // 蛇增长
+                _food->generate(); // 生成新食物
+                _food->draw();     // 绘制新食物
+            }
+            _snake->move();
+           if (!_gameOver) // 只有在游戏未结束时才绘制蛇
+            {
+                _snake->draw();
+            }
         }
-        _snake->move();
-        _snake->draw();
 
         std::this_thread::sleep_for(std::chrono::milliseconds(_snake->speed()));
     }

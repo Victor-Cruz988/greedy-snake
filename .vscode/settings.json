@@ -6,6 +6,8 @@
         "unordered_map": "cpp",
         "vector": "cpp",
         "system_error": "cpp",
-        "chrono": "cpp"
+        "chrono": "cpp",
+        "iostream": "cpp",
+        "new": "cpp"
     }
 }

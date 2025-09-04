@@ -3,6 +3,7 @@
 
 #include "map.hpp"
 #include "rect.hpp"
+#include "game.hpp"
 #include <deque>
 
 enum Direction
@@ -17,7 +18,7 @@ enum Direction
 class Snake
 {
 public:
-    Snake(Map *map);
+    Snake(Map *map, Game *game); 
     ~Snake();
     void draw();
     void move();
@@ -27,9 +28,10 @@ public:
     Direction direction() const;
     Point getHeadPosition() const;    // 获取蛇头位置
     void grow();                      // 蛇增长
-
+    
 private:
     Map *_map;
+    Game *_game;
     std::deque<Rect> _deque;
     Direction _direction;
     int _speed;

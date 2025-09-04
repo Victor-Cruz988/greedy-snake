@@ -35,9 +35,7 @@ Bitmap::Bitmap(std::string name)
 
 Bitmap::~Bitmap()
 {
-    if (_data != nullptr)
-        delete[] _data;
-
+    delete[] _data;
     close(_fd);
 }
 
