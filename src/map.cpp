@@ -1,6 +1,6 @@
 #include "map.hpp"
 
-Map::Map(): _rows(30),_cols(40), _cell_size(15), _gap_size(1), _cell_color(200,200,200)
+Map::Map(): _rows(30),_cols(40), _cell_size(15), _gap_size(1), _cell_color(112,112,112)
 {
     _cells = new Rect[_rows*_cols];
     for (int i = 0; i < _rows; i++)

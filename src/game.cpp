@@ -3,6 +3,7 @@
 #include <iostream>
 #include <thread>
 #include <cmath>
+#include <fstream>
 using namespace std;
 
 Game::Game() : _score(0), _gameStart(false), _gameOver(false)
@@ -12,6 +13,8 @@ Game::Game() : _score(0), _gameStart(false), _gameOver(false)
     _snake = new Snake(_map, this);
     _touch = new TouchEvent();
     _food = new Food(_map);
+
+    _highScore = loadHighScore();
 
     drawUI();
 }
@@ -39,8 +42,82 @@ void Game::drawUI()
     zero.draw(*screen, Point(660, 80));
     zero.draw(*screen, Point(700, 80));
     zero.draw(*screen, Point(740, 80));
-    
+
     _snake->draw();
+}
+
+int Game::loadHighScore()
+{
+    ifstream file("./score.txt");
+    int score = 0;
+
+    if (file.is_open())
+    {
+        file >> score;
+        file.close();
+        cout << "加载最高分: " << score << endl;
+    }
+    else
+    {
+        // 如果文件不存在，创建文件并写入0
+        ofstream newFile("./score.txt");
+        if (newFile.is_open())
+        {
+            newFile << "0";
+            newFile.close();
+            cout << "创建新的分数文件，初始分数: 0" << endl;
+        }
+    }
+
+    return score;
+}
+void Game::saveHighScore(int score)
+{
+    if (score > _highScore)
+    {
+        _highScore = score;
+        ofstream file("./score.txt");
+        if (file.is_open())
+        {
+            file << score;
+            file.close();
+            cout << "新的最高分已保存: " << score << endl;
+        }
+        else
+        {
+            cout << "无法保存分数到文件" << endl;
+        }
+    }
+}
+void Game::displayRanking()
+{
+    Screen *screen = Screen::getInstance();
+    
+    // 加载数字图片
+    Bitmap digits[10] = {
+        Bitmap("./images/0.bmp"),
+        Bitmap("./images/1.bmp"),
+        Bitmap("./images/2.bmp"),
+        Bitmap("./images/3.bmp"),
+        Bitmap("./images/4.bmp"),
+        Bitmap("./images/5.bmp"),
+        Bitmap("./images/6.bmp"),
+        Bitmap("./images/7.bmp"),
+        Bitmap("./images/8.bmp"),
+        Bitmap("./images/9.bmp")
+    };
+    
+    // 计算最高分的各位数字
+    int hundreds = (_highScore / 100) % 10;
+    int tens = (_highScore / 10) % 10;
+    int units = _highScore % 10;
+    
+    // 绘制最高分数字（在排行榜按钮下方显示）
+    digits[hundreds].draw(*screen, Point(260, 170));
+    digits[tens].draw(*screen, Point(300, 170));
+    digits[units].draw(*screen, Point(340, 170));
+
+    cout << "显示排行榜 - 最高分: " << _highScore << endl;
 }
 
 /*
@@ -142,10 +219,10 @@ void Game::touchHandler()
         {
             cout << "重新开始游戏" << endl;
             _snake->setSpeed(500); // 重置蛇的速度
-            _score = -1;            // 重置分数
+            _score = -1;           // 重置分数
             updateScore();         // 更新分数显示
             _gameStart = false;    // 重置游戏状态为暂停
-            _gameOver = false; 
+            _gameOver = false;
             // 重置蛇的位置和方向
             delete _snake;
             _snake = new Snake(_map, this);
@@ -158,6 +235,7 @@ void Game::touchHandler()
         {
             cout << "查看排行榜" << endl;
             rank.draw(*screen);
+            displayRanking(); // 显示排行榜分数
         }
 
         // 判断点击位置
@@ -211,9 +289,10 @@ void Game::updateScore()
 
 void Game::snakeDie()
 {
+    saveHighScore(_score);
     // 重置游戏状态为暂停
     _gameStart = false;
-    _gameOver = true;  // 设置游戏结束标志
+    _gameOver = true; // 设置游戏结束标志
 
     Screen *screen = Screen::getInstance();
     Bitmap over("./images/over.bmp");
@@ -245,7 +324,7 @@ void Game::run()
                 _food->draw();     // 绘制新食物
             }
             _snake->move();
-           if (!_gameOver) // 只有在游戏未结束时才绘制蛇
+            if (!_gameOver) // 只有在游戏未结束时才绘制蛇
             {
                 _snake->draw();
             }
